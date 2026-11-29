@@ -10,12 +10,12 @@ import {
 } from '../styleSystem';
 
 describe('styleSystem', () => {
-  it('starts at D (Desejado) and transitions through C -> B -> A -> S', () => {
+  it('starts at D (Desejado) and transitions through C -> B -> A -> S -> SS -> SSS', () => {
     const style = createStyleState();
     expect(style.tier).toBe('D');
     expect(getRankDefinition(style.tier).label).toBe('Desejado');
 
-    // Alternate weapons and combo moves to climb all the way to S
+    // Alternate weapons and combo moves to climb all the way to SSS
     const sequence: Array<['peixeira_1' | 'peixeira_2' | 'peixeira_3' | 'espingarda_shot', 'peixeira' | 'espingarda']> = [
       ['peixeira_1', 'peixeira'],
       ['espingarda_shot', 'espingarda'],
@@ -25,6 +25,10 @@ describe('styleSystem', () => {
       ['espingarda_shot', 'espingarda'],
       ['peixeira_1', 'peixeira'],
       ['espingarda_shot', 'espingarda'],
+      ['peixeira_2', 'peixeira'],
+      ['espingarda_shot', 'espingarda'],
+      ['peixeira_3', 'peixeira'],
+      ['espingarda_shot', 'espingarda'],
     ];
 
     const seenTiers = new Set<string>([style.tier]);
@@ -33,13 +37,15 @@ describe('styleSystem', () => {
       seenTiers.add(style.tier);
     }
 
-    expect(style.tier).toBe('S');
-    expect(style.highestTier).toBe('S');
-    expect(getRankDefinition('S').label).toBe('Senhor do Sertão');
+    expect(style.tier).toBe('SSS');
+    expect(style.highestTier).toBe('SSS');
+    expect(getRankDefinition('SSS').label).toBe('O Diabo Pode Chorar');
     expect(seenTiers.has('C')).toBe(true);
     expect(seenTiers.has('B')).toBe(true);
     expect(seenTiers.has('A')).toBe(true);
     expect(seenTiers.has('S')).toBe(true);
+    expect(seenTiers.has('SS')).toBe(true);
+    expect(seenTiers.has('SSS')).toBe(true);
   });
 
   it('grants weapon-switch bonus when alternating Peixeira and Espingarda', () => {

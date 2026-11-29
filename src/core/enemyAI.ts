@@ -36,7 +36,9 @@ export function createEnemy(
       ? BOSS_MAX_HP
       : type === 'volante_ranged'
         ? RANGED_MAX_HP
-        : GRUNT_MAX_HP;
+        : type === 'training_dummy'
+          ? 9999
+          : GRUNT_MAX_HP;
 
   return {
     id,
@@ -52,7 +54,7 @@ export function createEnemy(
     maxHp,
     halfWidth: type === 'boss_coronel' ? 30 : 20,
     height: type === 'boss_coronel' ? 78 : 62,
-    aiState: 'chase',
+    aiState: type === 'training_dummy' ? 'idle' : 'chase',
     stateTimerMs: 0,
     telegraphDurationMs:
       type === 'volante_ranged' ? 600 : type === 'boss_coronel' ? 550 : 450,
@@ -93,6 +95,15 @@ export function applyDamageToEnemy(
     (enemy.aiState === 'telegraph' || enemy.aiState === 'attack');
 
   if (enemy.hp <= 0) {
+    if (enemy.type === 'training_dummy') {
+      // Training dummy resets its HP so players can keep practicing combos
+      enemy.hp = enemy.maxHp;
+      enemy.aiState = 'hurt';
+      enemy.stateTimerMs = 0;
+      enemy.vx = knockbackX * 0.4;
+      enemy.vz = Math.max(enemy.vz, knockbackZ, 120);
+      return true;
+    }
     enemy.aiState = 'dead';
     enemy.stateTimerMs = 0;
     enemy.vx = knockbackX * 0.9;
@@ -478,11 +489,11 @@ export function stepEnemyAI(
     enemy.stateTimerMs += dtMs;
     enemy.vx *= Math.pow(0.08, dtSec);
     if (enemy.z <= 0 && enemy.stateTimerMs >= 260) {
-      enemy.aiState = 'chase';
+      enemy.aiState = enemy.type === 'training_dummy' ? 'idle' : 'chase';
       enemy.stateTimerMs = 0;
       enemy.vx = 0;
     }
-  } else {
+  } else if (enemy.type !== 'training_dummy') {
     if (enemy.type === 'volante_grunt') {
       stepGruntAI(enemy, player, dtMs, result);
     } else if (enemy.type === 'volante_ranged') {

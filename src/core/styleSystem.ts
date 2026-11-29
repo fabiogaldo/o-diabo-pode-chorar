@@ -6,14 +6,16 @@ export const STYLE_RANKS: readonly StyleRankDefinition[] = [
   { tier: 'B', label: 'Bandoleiro', minPoints: 220 },
   { tier: 'A', label: 'Arretado', minPoints: 360 },
   { tier: 'S', label: 'Senhor do Sertão', minPoints: 520 },
+  { tier: 'SS', label: 'Sertão Sangrento', minPoints: 680 },
+  { tier: 'SSS', label: 'O Diabo Pode Chorar', minPoints: 850 },
 ];
 
-export const MAX_STYLE_POINTS = 650;
+export const MAX_STYLE_POINTS = 1000;
 export const STYLE_DECAY_DELAY_MS = 3500;
 export const STYLE_DECAY_RATE_PER_SEC = 55;
 export const ESPINGARDA_DECAY_FREEZE_MS = 1600;
 
-const TIER_ORDER: readonly StyleRankTier[] = ['D', 'C', 'B', 'A', 'S'];
+const TIER_ORDER: readonly StyleRankTier[] = ['D', 'C', 'B', 'A', 'S', 'SS', 'SSS'];
 
 const MOVE_BASE_POINTS: Record<MoveId, number> = {
   peixeira_1: 35,

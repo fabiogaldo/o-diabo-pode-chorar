@@ -9,7 +9,7 @@ export type MoveId =
   | 'peixeira_air'
   | 'espingarda_shot';
 
-export type StyleRankTier = 'D' | 'C' | 'B' | 'A' | 'S';
+export type StyleRankTier = 'D' | 'C' | 'B' | 'A' | 'S' | 'SS' | 'SSS';
 
 export interface StyleRankDefinition {
   tier: StyleRankTier;
@@ -133,7 +133,7 @@ export interface PlayerState {
   activeAttack: AttackBoxEvent | null;
 }
 
-export type EnemyType = 'volante_grunt' | 'volante_ranged' | 'boss_coronel';
+export type EnemyType = 'volante_grunt' | 'volante_ranged' | 'boss_coronel' | 'training_dummy';
 
 export type EnemyAIState =
   | 'idle'
